@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ti">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GidayGeez - Tigrinya & Ge'ez Phonetic Keyboard</title>
+  <meta name="description" content="GidayGeez is a state-of-the-art Phonetic Input Method Editor (IME) and Virtual Keyboard for Tigrinya, Amharic, and Ge'ez script languages.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Ethiopic:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Header Surface -->
+    <header class="app-header glass-card">
+      <div class="brand-section">
+        <div class="logo-badge">ግ</div>
+        <div class="brand-titles">
+          <h1 class="app-title">GidayGeez <span class="badge-v">v1.0</span></h1>
+          <p class="app-subtitle">ትግርኛን ግእዝን ፎነቲክ ኪቦርድ (Tigrinya & Ge'ez Phonetic IME)</p>
+        </div>
+      </div>
+      <div class="mode-selector-group">
+        <button id="mode-tigrinya" class="btn-mode active" data-mode="tigrinya">
+          <span class="mode-flag">🇪🇷</span> ትግርኛ (Tigrinya)
+        </button>
+        <button id="mode-amharic" class="btn-mode" data-mode="amharic">
+          <span class="mode-flag">🇪🇹</span> አማርኛ (Amharic)
+        </button>
+        <button id="mode-english" class="btn-mode" data-mode="english">
+          <span class="mode-flag">🌐</span> English
+        </button>
+      </div>
+    </header>
+
+    <!-- Toolbar Controls -->
+    <div class="toolbar-surface glass-card">
+      <div class="toolbar-left">
+        <button id="btn-copy" class="btn-tool" title="Copy to Clipboard (Ctrl+C)">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          Copy
+        </button>
+        <button id="btn-download" class="btn-tool" title="Download as Text File">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+          Export
+        </button>
+        <div class="divider"></div>
+        <button id="btn-undo" class="btn-tool btn-icon-only" title="Undo (Ctrl+Z)">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1 4 1 10 7 10"></polyline><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path></svg>
+        </button>
+        <button id="btn-redo" class="btn-tool btn-icon-only" title="Redo (Ctrl+Y)">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"></polyline><path d="M20.49 15a9 9 0 1 1-2.13-9.36L23 10"></path></svg>
+        </button>
+        <button id="btn-clear" class="btn-tool btn-danger" title="Clear All Text">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+          Clear
+        </button>
+      </div>
+
+      <div class="toolbar-right">
+        <button id="btn-sound-toggle" class="btn-tool active-toggle" title="Toggle Keypress Audio">
+          <svg id="icon-sound-on" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
+          <svg id="icon-sound-off" class="hidden" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line></svg>
+          Sound
+        </button>
+        <button id="btn-cheatsheet" class="btn-tool btn-accent" title="View Phonetic Key Mapping Table">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+          Cheat Sheet
+        </button>
+      </div>
+    </div>
+
+    <!-- Live Buffer Preview & Status Bar -->
+    <div class="status-bar-surface glass-card">
+      <div class="buffer-indicator">
+        <span class="label">IME Buffer:</span>
+        <span id="active-buffer" class="buffer-val">--</span>
+      </div>
+      <div class="stats-counter">
+        <span id="char-count">0 characters</span> • <span id="word-count">0 words</span>
+      </div>
+    </div>
+
+    <!-- Main Text Editor Surface -->
+    <main class="editor-surface glass-card">
+      <textarea id="geez-editor" placeholder="ኣብዚ ጽሓፍ... (Start typing phonetically, e.g. type 'selam' for ሰላም, 'tgrgna' for ትግርኛ)..." autofocus></textarea>
+    </main>
+
+    <!-- Virtual Touch Keyboard Container -->
+    <section class="keyboard-surface glass-card">
+      <!-- Keyboard Tab Switches -->
+      <div class="kb-tabs">
+        <button id="tab-consonants" class="kb-tab active" data-tab="consonants">ሀ-ፐ Consonants</button>
+        <button id="tab-punctuation" class="kb-tab" data-tab="punctuation">፡ ፣ ፤ Ethiopic Punctuation</button>
+        <button id="tab-numerals" class="kb-tab" data-tab="numerals">፩ ፪ ፫ Ethiopic Numerals</button>
+      </div>
+
+      <!-- Keyboard Grid Container -->
+      <div id="keyboard-grid" class="keyboard-grid">
+        <!-- Dynamically rendered key elements -->
+      </div>
+    </section>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- Cheat Sheet Modal Overlay -->
+  <div id="modal-overlay" class="modal-overlay hidden">
+    <div class="modal-card glass-card">
+      <div class="modal-header">
+        <h2>GidayGeez Phonetic Mapping Reference (ትግርኛ / Amharic)</h2>
+        <button id="btn-close-modal" class="btn-close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p class="modal-subtitle">Type standard English (Latin) keys to automatically generate Ethiopic glyphs. Vowel sequence modifies consonant form.</p>
+        
+        <div class="cheatsheet-grid">
+          <div class="cs-card">
+            <h3>Standard Consonants (ሀ - ነ)</h3>
+            <table class="cs-table">
+              <tr><th>Latin Key</th><th>Base (1st)</th><th>Full 7 Orders Sample</th></tr>
+              <tr><td><code>h</code></td><td>ሀ (ha)</td><td>ሀ ሁ ሂ ሃ ሄ ህ ሆ</td></tr>
+              <tr><td><code>l</code></td><td>ለ (la)</td><td>ለ ሉ ሊ ላ ሌ ል ሎ (ሏ lwa)</td></tr>
+              <tr><td><code>H</code></td><td>ሐ (Ha)</td><td>ሐ ሑ ሒ ሓ ሔ ሕ ሖ</td></tr>
+              <tr><td><code>m</code></td><td>መ (ma)</td><td>መ ሙ ሚ ማ ሜ ም ሞ (ሟ mwa)</td></tr>
+              <tr><td><code>ss</code></td><td>ሠ (ssa)</td><td>ሠ ሡ ሢ ሣ ሤ ሥ ሦ</td></tr>
+              <tr><td><code>r</code></td><td>ረ (ra)</td><td>ረ ሩ ሪ ራ ሬ ር ሮ (ሯ rwa)</td></tr>
+              <tr><td><code>s</code></td><td>ሰ (sa)</td><td>ሰ ሱ ሲ ሳ ሴ ስ ሶ (ሷ swa)</td></tr>
+              <tr><td><code>sh</code></td><td>ሸ (sha)</td><td>ሸ ሹ ሺ ሻ ሼ ሽ ሾ (ሿ shwa)</td></tr>
+              <tr><td><code>q</code></td><td>ቀ (qa)</td><td>ቀ ቁ ቂ ቃ ቄ ቅ ቆ (ቋ qwa)</td></tr>
+              <tr><td><code>Q</code></td><td>ቐ (Qa)</td><td>ቐ ቑ ቒ ቓ ቔ ቕ ቖ (ቛ Qwa)</td></tr>
+              <tr><td><code>b</code></td><td>በ (ba)</td><td>በ ቡ ቢ ባ ቤ ብ ቦ (ቧ bwa)</td></tr>
+              <tr><td><code>v</code></td><td>ቨ (va)</td><td>ቨ ቩ ቪ ቫ ቬ ቭ ቮ</td></tr>
+              <tr><td><code>t</code></td><td>ተ (ta)</td><td>ተ ቱ ቲ ታ ቴ ት ቶ (ቷ twa)</td></tr>
+              <tr><td><code>ch</code></td><td>ቸ (cha)</td><td>ቸ ቹ ቺ ቻ ቼ ች ቾ (ቿ chwa)</td></tr>
+              <tr><td><code>hh</code></td><td>ኀ (hha)</td><td>ኀ ኁ ኂ ኃ ኄ ኅ ኆ</td></tr>
+              <tr><td><code>n</code></td><td>ነ (na)</td><td>ነ ኑ ኒ ና ኔ ን ኖ (ኗ nwa)</td></tr>
+            </table>
+          </div>
+
+          <div class="cs-card">
+            <h3>Consonants (ኘ - ፐ)</h3>
+            <table class="cs-table">
+              <tr><th>Latin Key</th><th>Base (1st)</th><th>Full 7 Orders Sample</th></tr>
+              <tr><td><code>gn</code></td><td>ኘ (gna)</td><td>ኘ ኙ ኚ ኛ ፞ ኝ ኞ</td></tr>
+              <tr><td><code>e</code> / <code>E</code></td><td>አ ('a)</td><td>አ ኡ ኢ ኣ ኤ እ (E/ea) ኦ</td></tr>
+              <tr><td><code>k</code></td><td>ከ (ka)</td><td>ከ ኩ ኪ ካ ኬ ክ ኮ (ኳ kwa)</td></tr>
+              <tr><td><code>K</code></td><td>ኸ (Ka)</td><td>ኸ ኹ ኺ ኻ ኼ ኽ ኾ (ዃ Kwa)</td></tr>
+              <tr><td><code>w</code></td><td>ወ (wa)</td><td>ወ ዉ ዊ ዋ ዌ ው ዎ</td></tr>
+              <tr><td><code>A</code></td><td>ዐ ('Aa)</td><td>ዐ ዑ ዒ ዓ ዔ ዕ ዖ</td></tr>
+              <tr><td><code>z</code></td><td>ዘ (za)</td><td>ዘ ዙ ዚ ዛ ዜ ዝ ዞ (ዟ zwa)</td></tr>
+              <tr><td><code>zh</code></td><td>ዠ (zha)</td><td>ዠ ዡ ዢ ዣ ዤ ዥ ዦ</td></tr>
+              <tr><td><code>y</code></td><td>የ (ya)</td><td>የ ዩ ዪ ያ ዬ ይ ዮ</td></tr>
+              <tr><td><code>d</code></td><td>ደ (da)</td><td>ደ ዱ ዲ ዳ ዴ ድ ዶ (ዷ dwa)</td></tr>
+              <tr><td><code>j</code></td><td>ጀ (ja)</td><td>ጀ ጁ ጂ ጃ ጄ ጅ ጆ (ጇ jwa)</td></tr>
+              <tr><td><code>g</code></td><td>ገ (ga)</td><td>ገ ጉ ጊ ጋ ጌ ግ ጎ (ጓ gwa)</td></tr>
+              <tr><td><code>T</code></td><td>ጠ (Ta)</td><td>ጠ ጡ ጢ ጣ ጤ ጥ ጦ (ጧ Twa)</td></tr>
+              <tr><td><code>C</code></td><td>ጨ (Cha)</td><td>ጨ ጩ ጪ ጫ ጬ ጭ ጮ (ጯ Cwa)</td></tr>
+              <tr><td><code>P</code></td><td>ጰ (Pa)</td><td>ጰ ጱ ጲ ጳ ጴ ጵ ጶ</td></tr>
+              <tr><td><code>ts</code></td><td>ጸ (tsa)</td><td>ጸ ጹ ጺ ጻ ጼ ጽ ጾ</td></tr>
+              <tr><td><code>TZ</code></td><td>ፀ (TZa)</td><td>ፀ ፁ ፂ ፃ ፄ ፅ ፆ</td></tr>
+              <tr><td><code>f</code></td><td>ፈ (fa)</td><td>ፈ ፉ ፊ ፋ ፌ ፍ ፎ (ፏ fwa)</td></tr>
+              <tr><td><code>p</code></td><td>ፐ (pa)</td><td>ፐ ፑ ፒ ፓ ፔ ፕ ፖ</td></tr>
+            </table>
+          </div>
+
+          <div class="cs-card">
+            <h3>Vowels, Punctuation & Numerals</h3>
+            <table class="cs-table">
+              <tr><th>Order</th><th>Suffix</th><th>Output (Sample `n`)</th></tr>
+              <tr><td>1st Order (/ä/)</td><td>`e` / `a`</td><td>ነ (ne)</td></tr>
+              <tr><td>2nd Order (/u/)</td><td>`u`</td><td>ኑ (nu)</td></tr>
+              <tr><td>3rd Order (/i/)</td><td>`i`</td><td>ኒ (ni)</td></tr>
+              <tr><td>4th Order (/aa/)</td><td>`aa` / `a`</td><td>ና (na)</td></tr>
+              <tr><td>5th Order (/ee/)</td><td>`ee` / `E`</td><td>ኔ (nee)</td></tr>
+              <tr><td>6th Order (/e/)</td><td>consonant alone</td><td>ን (n)</td></tr>
+              <tr><td>7th Order (/o/)</td><td>`o`</td><td>ኖ (no)</td></tr>
+              <tr><th>Punctuation</th><th>Key</th><th>Glyph</th></tr>
+              <tr><td>Word Space</td><td>Space</td><td>`፡` or Space</td></tr>
+              <tr><td>Comma</td><td>`,`</td><td>`፣`</td></tr>
+              <tr><td>Semicolon</td><td>`;`</td><td>`፤`</td></tr>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Application Scripts -->
+  <script src="js/mappings.js"></script>
+  <script src="js/engine.js"></script>
+  <script src="js/keyboard.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

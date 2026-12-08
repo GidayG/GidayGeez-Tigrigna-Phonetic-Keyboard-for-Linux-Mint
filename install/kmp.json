@@ -1,0 +1,55 @@
+{
+  "system": {
+    "keymanVersion": "14.0",
+    "fileVersion": "12.0"
+  },
+  "options": {
+    "readmeFile": "readme.htm"
+  },
+  "info": {
+    "name": {
+      "description": "GidayGeez"
+    },
+    "version": {
+      "description": "2.0"
+    },
+    "author": {
+      "description": "GidayGeez Project"
+    }
+  },
+  "files": [
+    {
+      "name": "gidaygeez.kmn",
+      "description": "GidayGeez Keyboard Source"
+    },
+    {
+      "name": "readme.htm",
+      "description": "Readme File"
+    }
+  ],
+  "keyboards": [
+    {
+      "name": "GidayGeez",
+      "id": "gidaygeez",
+      "version": "2.0",
+      "languages": [
+        {
+          "name": "Tigrinya",
+          "id": "tir"
+        },
+        {
+          "name": "Amharic",
+          "id": "amh"
+        },
+        {
+          "name": "Tigre",
+          "id": "tig"
+        },
+        {
+          "name": "Bilen",
+          "id": "byn"
+        }
+      ]
+    }
+  ]
+}
