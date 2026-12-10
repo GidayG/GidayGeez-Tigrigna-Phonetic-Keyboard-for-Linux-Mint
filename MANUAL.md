@@ -156,6 +156,8 @@ The አ family is typed without a consonant prefix:
 | `e` | `u` | `i` | `a` | `ie` | `E` / `ea` | `o` |
 
 > **Note:** Capital `E` or `ea` produces **እ** (6th-order of አ family). Capital `A` produces **ዕ** (6th-order of ዐ family).
+>
+> **Syllable Separator (`'`):** To write **ኣ**, **ኦ**, or any standalone vowel right after a 6th-order consonant (without vowelising that consonant), type `'` in between: e.g. `k'a` → **ክኣ**, `k'o` → **ክኦ**, `K'a` → **ኽኣ**, `K'o` → **ኽኦ**, `b'a` → **ብኣ**, `d'o` → **ድኦ**. Type `''` for a literal apostrophe.
 
 ### 2.19 ከ — k
 

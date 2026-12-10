@@ -67,6 +67,24 @@ class GeezIMEEngine {
       return { replaceLength: 0, resultText: key, buffer: '' };
     }
 
+    // ── Apostrophe (') Syllable Separator ───────────────────────────
+    // Flushes an active consonant/vowel buffer so the next vowel forms
+    // a standalone አ-family character (e.g. k'a → ክኣ, k'o → ክኦ).
+    // Double apostrophe ('') produces a literal apostrophe.
+    if (key === "'") {
+      if (this.buffer === "'") {
+        this.resetBuffer();
+        return { replaceLength: 1, resultText: "'", buffer: '' };
+      }
+      if (this.buffer !== '') {
+        this.resetBuffer();
+        return { replaceLength: 0, resultText: '', buffer: '' };
+      }
+      this.buffer = "'";
+      this.lastCharCount = 1;
+      return { replaceLength: 0, resultText: "'", buffer: this.buffer };
+    }
+
     const nextBuffer = this.buffer + key;
 
     // ────────────────────────────────────────────────────────────────

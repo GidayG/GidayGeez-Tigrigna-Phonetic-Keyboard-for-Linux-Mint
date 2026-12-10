@@ -75,6 +75,8 @@ GidayGeez uses an intuitive **multi-tap** convention:
 | **ኦ** | 7th | `o` | |
 | **ዕ** | 6th | `A` | `O` |
 
+> **Syllable Separator (`'`):** After any 6th-order consonant (e.g. `ክ`, `ኽ`, `ብ`, `ድ`, `ህ`, `ሕ`), type `'` before a vowel to write a standalone vowel instead of vowelising the consonant — e.g. `k'a` → **ክኣ**, `k'o` → **ክኦ**, `K'a` → **ኽኣ**, `K'o` → **ኽኦ**, `b'a` → **ብኣ**, `h'o` → **ህኦ**. Type `''` for a literal apostrophe.
+
 ---
 
 ## 🌀 Labialized Consonants (8th Order)
